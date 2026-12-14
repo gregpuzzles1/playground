@@ -22,9 +22,11 @@ Visit http://localhost:8000/ in a browser. Loading the HTML directly from the fi
 
 ## GitHub Pages
 
-The GitHub Actions workflow deploys this directory to https://gregpuzzles1.github.io/playground/ when it changes on `main`. It can also be run manually from the Actions tab. There is no build step or package installation.
+The GitHub Actions workflow deploys this directory to https://gregpuzzles1.github.io/playground/2026/Christmas-card/ when it changes on `main`. It can also be run manually from the Actions tab. There is no build step or package installation.
 
-The sharing metadata in index.html points to that address. If you publish a separate copy, replace every occurrence of https://gregpuzzles1.github.io/playground with the full address of the new site, including the repository path and omitting the trailing slash. Keep the slash after the address in the existing markup.
+GitHub Pages publishes one artifact for the whole repository. To add another site, include its directory in the same workflow's Pages content and update the workflow's path triggers; a separate Pages deployment would replace the existing sites.
+
+The sharing metadata in index.html points to that address. If you publish a separate copy, replace every occurrence of https://gregpuzzles1.github.io/playground/2026/Christmas-card with the full address of the new site, omitting the trailing slash. Keep the slash after the address in the existing markup.
 
 ## Project guide
 
