@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#05091b" />
+    <title>365 Days of Possibility | Welcome to 2027</title>
+    <meta
+      name="description"
+      content="Explore 365 days of inspiration in an interactive 3D celestial calendar. Discover new beginnings, daily challenges, and endless possibilities throughout 2027."
+    />
+    <meta property="og:title" content="365 Days of Possibility | Welcome to 2027" />
+    <meta
+      property="og:description"
+      content="Explore 365 days of inspiration in an interactive 3D celestial calendar. Discover new beginnings, daily challenges, and endless possibilities throughout 2027."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="365 Days of Possibility beside a globe of colored lights surrounding 2027"
+    />
+    <meta name="twitter:title" content="365 Days of Possibility | Welcome to 2027" />
+    <meta
+      name="twitter:description"
+      content="A celestial calendar with an original message and challenge for every day of 2027."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="./social-preview.png" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="welcome">
+    <div id="sky"></div>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div id="stage">
+      <div id="aura" aria-hidden="true">
+        <div class="atmosphere"></div>
+        <div class="orbit"><i></i><i></i></div>
+        <div class="orbit secondary"><i></i></div>
+      </div>
+      <canvas id="space" aria-hidden="true"></canvas>
+      <div id="year" aria-hidden="true">2027</div>
+      <div
+        id="hit"
+        tabindex="0"
+        role="group"
+        aria-label="Days of 2027. Use arrow keys to focus a date, Enter to open it, or use Select Date."
+      ></div>
+      <div id="calendar"></div>
+      <div id="tip" role="status" hidden></div>
+    </div>
+    <header>
+      <div class="brand"><img src="./favicon.svg" alt="" />365 Days of Possibility</div>
+      <div class="tools" id="tools"></div>
+    </header>
+    <section id="welcome" aria-label="Welcome to 2027">
+      <div class="eyebrow"><span></span>✦ &nbsp;2027&nbsp; ✦<span></span></div>
+      <h1>365 Days of<br /><em>Possibility</em></h1>
+      <p>365 sunrises.<br />365 new beginnings.<br />365 opportunities to make a difference.</p>
+      <p class="question">What will you do with yours?</p>
+      <button id="explore" class="primary">Explore 2027</button>
+    </section>
+    <main id="controls" hidden>
+      <nav id="formations" aria-label="Formations" class="glass"></nav>
+      <div id="legend" class="glass"></div>
+      <div id="viewTools" class="glass"></div>
+      <nav id="navigate" aria-label="Explore dates"></nav>
+      <footer>
+        <div id="progress"></div>
+        <button id="completed"></button>
+      </footer>
+    </main>
+    <aside id="detail" aria-labelledby="detailTitle" class="glass" hidden></aside>
+    <dialog id="modal" class="glass" aria-labelledby="modalTitle"></dialog>
+    <canvas id="effects" aria-hidden="true"></canvas>
+    <div id="happy" role="status" hidden>Happy New Year!</div>
+    <button id="skip" class="glass" hidden>Skip Intro</button>
+    <div role="status" id="toast" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

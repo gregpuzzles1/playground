@@ -1,10 +1,11 @@
-name: Deploy Christmas card
+name: Deploy playground Pages
 
 on:
   push:
     branches: [main]
     paths:
       - '2026/Christmas-card/**'
+      - '2027/365-days/**'
       - '.github/workflows/christmas-card-pages.yml'
   workflow_dispatch:
 
@@ -22,11 +23,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: 2027/365-days/package-lock.json
+      - name: Install calendar dependencies
+        working-directory: 2027/365-days
+        run: npm ci
+      - name: Test calendar
+        working-directory: 2027/365-days
+        run: npm test
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Build calendar
+        working-directory: 2027/365-days
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          SITE_URL="${PAGES_BASE_URL%/}/2027/365-days" npm run build
       - name: Prepare Pages content
         run: |
-          mkdir -p "$RUNNER_TEMP/pages/2026"
+          mkdir -p "$RUNNER_TEMP/pages/2026" "$RUNNER_TEMP/pages/2027"
           cp -a 2026/Christmas-card "$RUNNER_TEMP/pages/2026/"
+          cp -a 2027/365-days/dist "$RUNNER_TEMP/pages/2027/365-days"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: '${{ runner.temp }}/pages'

@@ -14,6 +14,7 @@ This repository currently includes experiments and test files for:
 - **Django** - Python web framework projects
 - **React** - JavaScript UI library experiments
 - **Dart/Flutter** - Mobile and web application development
+- **[365 Days of Possibility](https://gregpuzzles1.github.io/playground/2027/365-days/)** - Interactive 2027 calendar built with TypeScript, Vite and Three.js
 
 ## Future Additions
 
