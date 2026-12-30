@@ -27,7 +27,7 @@ The generated `dist/` directory is ready to serve as static files. Copy its cont
 
 The project is published at <https://gregpuzzles1.github.io/playground/2027/365-days/>. The repository's **Deploy playground Pages** workflow builds this project and preserves the existing Christmas card in the same Pages artifact. It runs on pushes to `main` that change either project or the workflow, and can also be started manually from the Actions tab. The repository's **Settings → Pages** source is **GitHub Actions**.
 
-The workflow passes the full calendar URL as `SITE_URL` so Open Graph and X cards reference the full image URL. For another host, set this environment variable to the full public site directory before building. Without it, the image paths remain relative. For example in PowerShell
+The workflow passes the full calendar URL as `SITE_URL` so the canonical link, Open Graph URL and Open Graph and X card images are absolute. For another host, set this environment variable to the full public site directory before building. Without it, these paths remain relative. For example in PowerShell
 
 ```powershell
 $env:SITE_URL = "https://your-account.github.io/365-days-of-possibility"
